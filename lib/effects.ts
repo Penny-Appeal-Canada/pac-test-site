@@ -121,8 +121,8 @@ export function initEffects(): () => void {
     const wm = $("#worldmap");
     ScrollTrigger.create({ trigger: wm, start: "top 75%", once: true, onEnter: () => { wm.classList.add("is-in"); later(() => wm.classList.add("is-done"), 1400); } });
 
-    /* count-up totals and proportional bars */
-    ScrollTrigger.create({
+    /* count-up totals and proportional bars (the block is hidden while SHOW_TOTALS is off) */
+    if ($(".raised")) ScrollTrigger.create({
       trigger: ".raised", start: "top 80%", once: true,
       onEnter: () => {
         $$("[data-count]").forEach((el) => {

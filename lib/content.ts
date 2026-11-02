@@ -41,7 +41,7 @@ export const PRESETS: Record<Currency, number[]> = {
 };
 
 export const ABOUT_TEXT =
-  "Penny Appeal Canada is a Canadian humanitarian organization. Since 2019, we have been working across food security, clean water, emergency response, and orphan care, addressing the fundamentals that empower families to rise out of poverty.";
+  "Penny Appeal Caribbean is a humanitarian organization serving communities across the Caribbean. We work across food security, clean water, emergency response, and orphan care, addressing the fundamentals that empower families to rise out of poverty.";
 
 export const STACK = [
   { img: "work-schoolyard.jpg", cap: "Georgetown", r: -9, x: 0, y: 4, s: 70 },
@@ -90,6 +90,8 @@ export const PINS = [
   { k: "feed", lat: 28.6, lon: 77.2, t: "India" },
 ].map((p) => ({ ...p, k: p.k as ProgKey, ...proj(p.lat, p.lon) }));
 
+/** Show the "Together we raised" totals on the homepage. Off until the Caribbean figures are in. */
+export const SHOW_TOTALS = false;
 export const RAISED_TOTAL = 7672075;
 export const RAISED_UPDATED = "August 31, 2026";
 export const TOTALS: { k: GiftProg; name: string; v: number; c: string }[] = [
@@ -121,7 +123,7 @@ export const FLOW: { k: ProgKey; eyebrow: string; h: string; p: string; cta: str
 export const IMPORTANT = [
   { img: "cutout-reports.png", eyebrow: "Read the reports", title: "Financial Reports", text: "What came in, and where it was spent.", href: "#", label: "Read the financial reports" },
   { img: "cutout-scholars.png", eyebrow: "Meet the scholars", title: "Our Scholars", text: "The scholars who review the fiqh of our programmes.", href: "#", label: "Meet our scholars" },
-  { img: "cutout-volunteer.png", eyebrow: "Volunteer with us", title: "Volunteer", text: "Events, packs, and local work. Give the hours you have.", href: "#", label: "Volunteer with us" },
+  { img: "cutout-volunteer.png", eyebrow: "Volunteer with us", title: "Volunteer", text: "Events, packs, and local work. Give the hours you have.", href: "/volunteer", label: "Volunteer with us" },
 ];
 
 /* ---------- Thirst Relief programme page (/thirst-relief) ----------
@@ -354,3 +356,39 @@ export const ZAKAT_COUNTS = [
   { k: "owed", name: "Money owed to you", line: "Loans you expect to be paid back." },
 ];
 export const ZAKAT_EXEMPT = ["Your home", "Your car", "Personal belongings"];
+
+/* ---------- Volunteer page (/volunteer) ----------
+   #TeamOrange: the ways to help, the sign-up fields and the code of conduct
+   come from pennyappeal.ca/about/team-orange. Photos are hotlinked from the same site. */
+const TO_IMG = "https://pennyappeal.ca/wp-content/uploads/";
+export const VOL_MEDIA = {
+  hero: TO_IMG + "2020/12/about-us-join-team-orange-3.jpg", // the team in orange shirts by a stall tent
+  next: TO_IMG + "2022/12/v2.jpg", // a volunteer collecting pledges along a full row of seats
+};
+export const VOL_ROLES: { k: string; name: string; line: string; img: string; alt: string }[] = [
+  { k: "events", name: "Help at events", line: "Run the stall, welcome guests and collect donations at events near you.", img: TO_IMG + "2022/12/v1.jpg", alt: "Three volunteers in orange smiling behind a Penny Appeal stall" },
+  { k: "fundraiser", name: "Host a community fundraiser", line: "Bring your mosque, school or workplace together for a cause you care about.", img: TO_IMG + "2022/12/v4.jpg", alt: "A volunteer in a Penny Appeal shirt at a fundraising table outdoors" },
+  { k: "partners", name: "Support community partners", line: "Lend a hand to the local organizations we work alongside, from food drives to deliveries.", img: TO_IMG + "2022/12/v6.jpg", alt: "A volunteer carrying bags of donated food out of a restaurant" },
+];
+export const VOL_ANY = { k: "any", name: "Not sure yet", line: "Show me everything that's on" };
+export const VOL_TIME = [
+  { k: "sometimes", name: "Now and then", line: "An event when it suits me" },
+  { k: "monthly", name: "A few hours a month", line: "Something more regular" },
+  { k: "lots", name: "As much as I can", line: "Call me whenever you need me" },
+];
+/** Where #TeamOrange volunteers can sign up from. */
+export const COUNTRIES = ["Jamaica", "Trinidad", "Guyana", "Barbados", "Grenada"];
+export const COUNTRY_ABBR: Record<string, string> = { Jamaica: "JM", Trinidad: "TT", Guyana: "GY", Barbados: "BB", Grenada: "GD" };
+/** The Volunteer Code of Conduct and Ethics, in short. The full text stays on the live page. */
+export const VOL_CODE = [
+  "Treat other volunteers, staff and the public with courtesy and respect.",
+  "Keep what you learn while volunteering confidential, and tell us about any conflict of interest.",
+  "No alcohol, cannabis or controlled substances during volunteer activities.",
+  "Our events are touch-free zones: no physical contact without explicit permission. Report any abuse to a staff member.",
+];
+export const VOL_CODE_URL = "https://pennyappeal.ca/about/team-orange/";
+export const VOL_MORE = [
+  { k: "Start your own fundraiser", line: "Set a goal, share your page and raise for the cause you choose.", href: "https://pennyappeal.ca/fundraiser/" },
+  { k: "Want #TeamOrange at your event?", line: "Tell us about it and we'll see who can come along.", href: "https://pennyappeal.ca/contact/" },
+  { k: "Have an idea we haven't listed?", line: "Email teamorange@pennyappeal.ca", href: "mailto:teamorange@pennyappeal.ca" },
+];

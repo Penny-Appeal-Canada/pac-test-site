@@ -4,7 +4,7 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import {
   ABOUT_TEXT, CAUSES, FLOW, IMG, IMPORTANT, MARQUEE_PHRASE, ON_THE_GROUND, PHOTOS, PINS, PROGRAMMES, PROG_KEYS,
-  RAISED_TOTAL, RAISED_UPDATED, SLIDES, STACK, TONES, TOTALS, type CauseIcon, type ProgKey,
+  RAISED_TOTAL, RAISED_UPDATED, SHOW_TOTALS, SLIDES, STACK, TONES, TOTALS, type CauseIcon, type ProgKey,
 } from "@/lib/content";
 import { Dots, GiftForm, GiveButton, useGift } from "@/components/gift";
 
@@ -51,7 +51,7 @@ export function Header({ base = "" }: { base?: string }) {
               {PROG_KEYS.map((k) => <li key={k}><a href={PAGES[k]} style={vars({ "--c": PROGRAMMES[k].c })}><i />{PROGRAMMES[k].name}</a></li>)}
             </ul>
           </div>
-          <a href="/emergency-response">Emergency Response</a><a href="/zakat">Zakat</a><a href={`${base}#about`}>About Us</a>
+          <a className="nav__er" href="/emergency-response">Emergency Response</a><a href="/zakat">Zakat</a><a href="/volunteer">Volunteer</a><a href={`${base}#about`}>About Us</a>
         </nav>
         <GiveButton className="btn btn--sm">Donate <Dots /></GiveButton>
         <button className="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Menu"><i /></button>
@@ -59,6 +59,7 @@ export function Header({ base = "" }: { base?: string }) {
       <nav className="mobile-nav" id="mobileNav" aria-label="Mobile">
         {PROG_KEYS.map((k) => <a key={k} href={PAGES[k]}>{PROGRAMMES[k].name}</a>)}
         <a href="/zakat">Zakat</a>
+        <a className="mobile-nav__sm" href="/volunteer">Volunteer</a>
         <a className="mobile-nav__sm" href={`${base}#about`}>About Us</a>
         <div style={{ marginTop: 24 }}><GiveButton>Donate <Dots /></GiveButton></div>
       </nav>
@@ -245,7 +246,7 @@ export function Impact() {
           </div>
         </div>
       </div>
-      <div className="raised">
+      {SHOW_TOTALS && <div className="raised">
         <div className="raised__head">
           <h3>Together we raised <strong><small>CAD</small>$<span data-count={RAISED_TOTAL}>0</span></strong> in 2026</h3>
           <span className="raised__date">Last updated: {RAISED_UPDATED}</span>
@@ -260,7 +261,7 @@ export function Impact() {
             </div>
           ))}
         </div>
-      </div>
+      </div>}
     </section>
   );
 }
@@ -404,7 +405,7 @@ export function Footer() {
         <div className="fcols">
           <div><h3>Penny Appeal Caribbean</h3><p>Contact: [PLACEHOLDER]<br />Charity number: [PLACEHOLDER]</p></div>
           <div><h3>Programmes</h3><ul><li><a href="/thirst-relief">Thirst Relief</a></li><li><a href="/feed-our-world">Feed Our World</a></li><li><a href="/orphankind">OrphanKind</a></li><li><a href="/emergency-response">Emergency Response</a></li></ul></div>
-          <div><h3>Get involved</h3><ul><li><a href="/zakat">Zakat</a></li><li><GiveButton give="monthly" className="">Give monthly</GiveButton></li><li><a href="#">Volunteer</a></li><li><a href="#">News</a></li></ul></div>
+          <div><h3>Get involved</h3><ul><li><a href="/zakat">Zakat</a></li><li><GiveButton give="monthly" className="">Give monthly</GiveButton></li><li><a href="/volunteer">Volunteer</a></li><li><a href="#">News</a></li></ul></div>
           <div><h3>Legal</h3><ul><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li></ul><p style={{ marginTop: 14, fontSize: 13 }}>Currencies we accept include TTD, JMD, GYD, XCD, USD, and CAD.</p></div>
         </div>
         <div className="giant" id="giant" aria-hidden="true">{[..."caribbean"].map((c, i) => <span key={i}>{c}</span>)}</div>

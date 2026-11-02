@@ -19,7 +19,9 @@
 .th-hero h1{margin:0 0 22px;font-size:clamp(46px,min(5vw,10.5vh),96px);font-weight:800;line-height:.92;letter-spacing:-.035em;text-transform:uppercase}
 .th .box{display:inline-block;background:var(--thirst);color:var(--ink);padding:.02em .14em .06em;margin-left:-.04em;line-height:1}
 .th .box--ink{background:#fff}
-.th-swap{display:block;height:1.12em;overflow:hidden}
+/* one line only: the phrase never wraps, and the mask sizes to it so nothing is clipped */
+.th-swap{display:block;width:max-content;padding-right:.06em;height:1.12em;overflow:hidden}
+.th-swap .box{white-space:nowrap}
 .th-swap>span{display:block;height:1.12em;transition:transform .9s var(--ease)}
 .th-hero.is-after .th-swap>span{transform:translateY(-100%)}
 .th-sub{position:relative;max-width:36ch;margin:0 0 28px}
@@ -143,7 +145,7 @@
 }
 @media (max-width:600px){
   .th-hero{height:230vh}
-  .th-hero h1{font-size:clamp(40px,11.5vw,58px)}
+  .th-hero h1{font-size:clamp(32px,11vw,58px)}
   .th-hero .hero__ctas{flex-direction:column;gap:10px}
   .th-hero .hero__ctas .btn{flex:none;height:50px;justify-content:center;padding:0 40px 0 18px;font-size:12.5px}
   .th-tag{display:none}

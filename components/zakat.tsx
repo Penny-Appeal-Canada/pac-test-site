@@ -13,7 +13,7 @@ import { initZakatEffects } from "@/lib/zakat-effects";
    on load, then returns to show the eight who may receive Zakat. Below the hero,
    sections teach the rest: what counts, and the nisab (one gold bar against seven
    silver), then a break rewards the reader: one seed growing seven spikes (Qur'an 2:261)
-   and what their Zakat becomes. The AI calculator from Zakah.com embeds in #calculate;
+   then forks toward the calculator and giving. The AI calculator from Zakah.com embeds in #calculate;
    until then it shows a screenshot. Motion lives in lib/zakat-effects.ts. */
 /* eslint-disable @next/next/no-img-element */
 
@@ -40,7 +40,7 @@ function Hero() {
           </h1>
           <p className="zk-hero__sub">Your Zakat is a sacred trust. We use every contribution according to Islamic jurisprudence, to reach the people who need it most.</p>
           <div className="hero__ctas">
-            <a className="btn" href="#calculate">Calculate my Zakat <Dots /></a>
+            <a className="btn" href="#calculate">Calculate&nbsp;<span className="fork__my">my&nbsp;</span>Zakat <Dots /></a>
             <a className="btn btn--ghost" href="#ways">Ways to pay <Dots /></a>
           </div>
         </div>
@@ -235,12 +235,34 @@ const STALKS = Array.from({ length: 7 }, (_, i) => {
   });
   return { d, grains, i };
 });
-const BECOMES = [
-  { amt: FITR, what: "An Eid meal for one person", note: "Zakat al-Fitr, 1 person" },
-  { amt: 120, what: "Food for a family in Gaza", note: "Gaza Emergency Response, Feed 1 family" },
-  { amt: 500, what: "Medical aid for two families in Gaza", note: "Gaza Emergency Response, Medical aid for 2 families" },
-  { amt: 1000, what: "Shelter for a family of four in Gaza", note: "Gaza Emergency Response, Shelter for a family of 4" },
-];
+// under the verse the stalk forks: one branch to the calculator, one to giving
+const FORK = [-1, 1].map((s) => {
+  const ex = 300 + s * 150, ey = 162;
+  return { s, d: `M300 0C300 92 ${ex} 80 ${ex} ${ey}`, head: `M${ex - 11} ${ey - 11}L${ex} ${ey}L${ex + 11} ${ey - 11}` };
+});
+/** Line icons for the two ways forward; they draw in with the fork. */
+function CalcIcon() {
+  return (
+    <svg className="fork__icon" viewBox="0 0 64 64" aria-hidden="true">
+      <rect pathLength={1} x="16" y="8" width="32" height="48" rx="6" />
+      <rect pathLength={1} x="22" y="14" width="20" height="10" rx="2" />
+      {[0, 1, 2].flatMap((r) => [0, 1, 2].map((c) => <circle key={`${r}${c}`} className="fork__key" cx={24 + c * 8} cy={33 + r * 8} r="2" style={{ "--k": r * 3 + c } as CSSProperties} />))}
+    </svg>
+  );
+}
+function GiveIcon() {
+  return (
+    <svg className="fork__icon" viewBox="0 0 64 64" aria-hidden="true">
+      <g className="fork__coin">
+        <circle cx="37" cy="20" r="9" />
+        <circle cx="37" cy="20" r="4.5" />
+      </g>
+      <path pathLength={1} d="M8 38v18" />
+      <path pathLength={1} d="M8 41h7c4 0 6-3 10-3h9a3.2 3.2 0 0 1 0 6.4h-9" />
+      <path pathLength={1} d="M34 44.4l11.5-5.2a3.2 3.2 0 0 1 3.2 5.5L35 52.5c-3 1.8-6 2.5-9.5 2.5H8" />
+    </svg>
+  );
+}
 function Reward() {
   return (
     <section className="reward" id="reward" aria-labelledby="rewardTitle">
@@ -258,21 +280,31 @@ function Reward() {
           <p id="rewardTitle">&ldquo;The example of those who spend their wealth in the way of Allah is like a seed of grain which grows <em>seven spikes</em>; in each spike is <em>a hundred grains</em>. And Allah multiplies for whom He wills.&rdquo;</p>
           <cite>Qur&apos;an 2:261</cite>
         </blockquote>
-        <h3 className="reward__h">What your Zakat becomes</h3>
-        <ul className="reward__tiles">
-          {BECOMES.map((b) => (
-            <li key={b.amt}>
-              <GiveButton give="zakat" amt={b.amt} freq="once" note={b.note} className="tile" aria-label={`Pay ${cad(b.amt)} Zakat: ${b.what}`}>
-                <b><small>CAD</small>{b.amt.toLocaleString("en-CA")}</b>
-                <span>{b.what}</span>
-                <i aria-hidden="true">Pay this <Arrow /></i>
-              </GiveButton>
-            </li>
-          ))}
-        </ul>
-        <div className="reward__ctas">
-          <GiveButton give="zakat" note="Zakat, Where Most Needed" className="btn">Pay my Zakat <Dots /></GiveButton>
-          <a className="btn btn--ghost" href="#calculate">Calculate it first <Dots /></a>
+        <div className="fork">
+          <svg className="fork__art" viewBox="0 0 600 170" aria-hidden="true">
+            {FORK.map((b) => (
+              <g key={b.s} className="fork__branch">
+                <path pathLength={1} d={b.d} />
+                <path className="fork__head" pathLength={1} d={b.head} />
+              </g>
+            ))}
+          </svg>
+          <div className="fork__ends">
+            <div className="fork__end">
+              <CalcIcon />
+              <span className="fork__k">Not sure of the amount?</span>
+              <h3>Work out what you owe</h3>
+              <p>Two minutes with the AI calculator, then pay it in one go.</p>
+              <a className="btn btn--ghost" href="#calculate">Calculate&nbsp;<span className="fork__my">my&nbsp;</span>Zakat <Dots /></a>
+            </div>
+            <div className="fork__end">
+              <GiveIcon />
+              <span className="fork__k">Know your amount?</span>
+              <h3>Give your Zakat</h3>
+              <p>Paid in full to the people who need it most.</p>
+              <GiveButton give="zakat" note="Zakat, Where Most Needed" className="btn">Pay my Zakat <Dots /></GiveButton>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -310,7 +342,7 @@ function Closing() {
           <Lines id="zkCloseTitle" className="h2 zk-close__h" lines={["Your Zakat,", "delivered with dignity."]} />
           <p>We treat every contribution as an Amanah, and we sustain the hands that deliver your Zakat with dignity and care, so your giving goes further.</p>
           <div className="zk-close__ctas">
-            <a className="btn btn--white" href="#calculate">Calculate my Zakat <Dots /></a>
+            <a className="btn btn--white" href="#calculate">Calculate&nbsp;<span className="fork__my">my&nbsp;</span>Zakat <Dots /></a>
             <GiveButton give="zakat" note="Zakat, Where Most Needed" className="btn btn--ghost">Pay Zakat <Dots /></GiveButton>
           </div>
           <p className="zk-close__fitr">Paying for Eid? <GiveButton give="zakat" amt={FITR} freq="once" note="Zakat al-Fitr, 1 person" className="zk-close__link">Zakat al-Fitr is {cad(FITR)} a person <Arrow /></GiveButton></p>

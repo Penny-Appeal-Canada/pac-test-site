@@ -5,7 +5,8 @@ import { $, $$, initChrome } from "@/lib/chrome";
 /* Motion for /zakat. The hero animates once on load: the eight-point star draws, the
    arch photo opens upward and the 2.5% badge lands. Below it, the explainer sections
    light their rows as they cross the middle of the screen and drive a sticky visual
-   (the star's points, the coin stacks), and the break grows seven spikes from one seed. */
+   (the star's points, the coin stacks), and the break grows seven spikes from one seed
+   that fork toward the two ways forward. */
 
 export function initZakatEffects(): () => void {
   const hero = $(".zk-hero");
@@ -52,7 +53,8 @@ export function initZakatEffects(): () => void {
 
     /* ---------- the break: the seed grows its seven spikes ---------- */
     ScrollTrigger.create({ trigger: ".reward__wheat", start: "top 80%", once: true, onEnter: () => $("#reward").classList.add("is-in") });
-    if (!reduced) gsap.from(".tile", { y: 40, opacity: 0, duration: 1.1, ease: "expo.out", stagger: 0.08, scrollTrigger: { trigger: ".reward__tiles", start: "top 88%" } });
+    // then it forks toward the calculator and toward giving
+    ScrollTrigger.create({ trigger: ".fork", start: "top 80%", once: true, onEnter: () => $(".fork").classList.add("is-in") });
 
     if (!reduced) {
       gsap.from(".zk-widget", { y: 60, opacity: 0, duration: 1.3, ease: "expo.out", scrollTrigger: { trigger: ".zk-calc", start: "top 75%" } });
